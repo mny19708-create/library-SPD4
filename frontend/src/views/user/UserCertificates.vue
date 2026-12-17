@@ -126,14 +126,14 @@ const certMinutes = (cert) => {
 const getStoredUser = () => {
   try { return JSON.parse(localStorage.getItem('user')) } catch { return null }
 }
-
+const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') || '/api'
 const fetchCertificates = async () => {
   try {
     const storedUser = getStoredUser()
     const userId = storedUser && (storedUser.id || storedUser.user_id)
     if (!userId) return
 
-    const res = await axios.get(`http://localhost:5000/api/certificates/user/${userId}`)
+    const res = await axios.get(`${API}/certificates/user/${userId}`)
     if (res.data.success) {
       certificates.value = res.data.data
     }
@@ -148,7 +148,7 @@ const saveOnePDF = async (cert) => {
   const storedUser = getStoredUser()
   const userName = storedUser ? (storedUser.username || storedUser.name) : 'Student'
 
-  const response = await axios.post('http://localhost:5000/api/certificates/generate', {
+  const response = await axios.post(`${API}/certificates/generate`, {
     userName: userName,
     ebookTitle: cert.ebook_title,
     readingMinutes: certMinutes(cert),
