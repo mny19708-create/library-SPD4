@@ -72,7 +72,7 @@ const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') || '/api'
 // Fetch Categories
 const fetchCategories = async () => {
   try {
-    const res = await axios.get(`${API}/apicategories`)
+    const res = await axios.get(`${API}/categories`)
     if (res.data.success) categories.value = res.data.data
   } catch (err) {
     console.error('Error fetching categories:', err)
