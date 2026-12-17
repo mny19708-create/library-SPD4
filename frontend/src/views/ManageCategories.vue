@@ -68,11 +68,11 @@ const categories = ref([])
 const categoryName = ref('')
 const isEditing = ref(false)
 const editId = ref(null)
-const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') || '/api'
+
 // Fetch Categories
 const fetchCategories = async () => {
   try {
-    const res = await axios.get(`${API}categories`)
+    const res = await axios.get(`localhost:5000/apicategories`)
     if (res.data.success) categories.value = res.data.data
   } catch (err) {
     console.error('Error fetching categories:', err)
@@ -83,10 +83,10 @@ const fetchCategories = async () => {
 const saveCategory = async () => {
   try {
     if (isEditing.value) {
-      await axios.put(`${API}/categories/${editId.value}`, { name: categoryName.value })
+      await axios.put(`localhost:5000/api/categories/${editId.value}`, { name: categoryName.value })
       alert('✨ Subject archive updated successfully!')
     } else {
-      await axios.post(`${API}/categories`, { name: categoryName.value })
+      await axios.post(`localhost:5000/api/categories`, { name: categoryName.value })
       alert('✨ New subject registered into the archives!')
     }
     fetchCategories()
