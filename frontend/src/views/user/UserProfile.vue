@@ -121,7 +121,7 @@ const fetchProfile = async () => {
   const userId = getUserId()
   if (!userId) return
   try {
-    const res = await axios.get(`${API}/profile/${userId}`)
+    const res = await axios.get(${API}/profile/${userId})
     if (res.data.success) {
       form.value.username = res.data.data.username
       form.value.email = res.data.data.email
@@ -148,7 +148,7 @@ const updateProfile = async () => {
       payload.password = form.value.password
     }
 
-    const res = await axios.put(`${API}/profile/${userId}`, payload)
+    const res = await axios.put(${API}/profile/${userId}, payload)
 
     if (res.data.success) {
       // Keep localStorage in sync so every page shows the new data
