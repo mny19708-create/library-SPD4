@@ -5,5 +5,8 @@
     "build": "cd frontend && npm install && npm run build && cd ../backend && npm install",
     "start": "cd backend && node server.js"
   },
-  "engines": { "node": "18.x" }
+{
+  "engines": {
+    "node": ">=20.12.0"
+  }
 }
