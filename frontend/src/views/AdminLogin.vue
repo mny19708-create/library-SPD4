@@ -2,7 +2,7 @@
   <div class="admin-login-container">
     <div class="login-card">
       <div class="login-header">
-        <div class="logo-icon">1🛡️</div>
+        <div class="logo-icon">🛡️</div>
         <h2>Admin Portal</h2>
         <p>Sign in to access Ebook Master Admin</p>
       </div>
@@ -42,13 +42,13 @@ const form = ref({
   email: '',
   password: ''
 })
-
+const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') || '/api'
 const handleAdminLogin = async () => {
   try {
     isLoading.value = true
     
     // ហៅ API ទៅកាន់ Backend តាមរយៈ Relative Path
-    const res = await axios.post('http://localhost:5000/api/admin/login', {
+    const res = await axios.post('${API}/admin/login', {
       email: form.value.email,
       password: form.value.password
     })
