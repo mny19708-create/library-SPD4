@@ -48,7 +48,7 @@ const handleAdminLogin = async () => {
     isLoading.value = true
     
     // ហៅ API ទៅកាន់ Backend តាមរយៈ Relative Path
-    const res = await axios.post('localhost:5000/api/admin/login', {
+    const res = await axios.post('http://localhost:5000/api/admin/login', {
       email: form.value.email,
       password: form.value.password
     })
