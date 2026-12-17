@@ -68,11 +68,11 @@ const categories = ref([])
 const categoryName = ref('')
 const isEditing = ref(false)
 const editId = ref(null)
-
+const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') || '/api'
 // Fetch Categories
 const fetchCategories = async () => {
   try {
-    const res = await axios.get('/api/categories')
+    const res = await axios.get(`${API}categories`)
     if (res.data.success) categories.value = res.data.data
   } catch (err) {
     console.error('Error fetching categories:', err)
@@ -83,10 +83,10 @@ const fetchCategories = async () => {
 const saveCategory = async () => {
   try {
     if (isEditing.value) {
-      await axios.put(`/api/categories/${editId.value}`, { name: categoryName.value })
+      await axios.put(`${API}/categories/${editId.value}`, { name: categoryName.value })
       alert('✨ Subject archive updated successfully!')
     } else {
-      await axios.post('/api/categories', { name: categoryName.value })
+      await axios.post(`${API}/categories`, { name: categoryName.value })
       alert('✨ New subject registered into the archives!')
     }
     fetchCategories()
@@ -108,7 +108,7 @@ const editCategory = (cat) => {
 const deleteCategory = async (id) => {
   if (confirm('⚠️ Dost thou truly wish to exile this subject archive?')) {
     try {
-      await axios.delete(`/api/categories/${id}`)
+      await axios.delete(`${API}/categories/${id}`)
       fetchCategories()
     } catch (err) {
       alert('Failed to delete category')
