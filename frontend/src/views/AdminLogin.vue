@@ -42,17 +42,13 @@ const form = ref({
   email: '',
   password: ''
 })
-const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') || '/api'
 
-// ឧទាហរណ៍ការហៅ API ក្នុង Dashboard.vue:
-// axios.get(`${API}/ebooks`)
-// axios.get(`${API}/stats`)
 const handleAdminLogin = async () => {
   try {
     isLoading.value = true
     
     // ហៅ API ទៅកាន់ Backend តាមរយៈ Relative Path
-    const res = await axios.post('${API}/admin/login', {
+    const res = await axios.post('localhost:5000/api/admin/login', {
       email: form.value.email,
       password: form.value.password
     })
