@@ -136,7 +136,7 @@ const countUp = (key, target) => {
   requestAnimationFrame(tick)
 }
 
-const api = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') || '/api'
+const  API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') || '/api'
 
 // Count items from a list endpoint (supports [..], {data:[..]} or {count:n})
 const getCount = async (path) => {
