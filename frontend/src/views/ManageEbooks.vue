@@ -229,7 +229,7 @@ const fetchEbooks = async () => {
 // Fetch Categories
 const fetchCategories = async () => {
   try {
-    const res = await axios.get('${API}/categories')
+    const res = await axios.get(`${API}/categories`)
     if (res.data.success) {
       categories.value = res.data.data
     }
