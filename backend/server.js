@@ -6,14 +6,14 @@ require('dotenv').config();
 const app = express();
 
 // ទីតាំងថត build របស់ Frontend (ត្រូវនៅក្រោម path និង app)
-{
-  "name": "library-spd4",
-  "private": true,
-  "scripts": {
-    "build": "cd frontend && npm install && npm run build && cd ../backend && npm install",
-    "start": "cd backend && node server.js"
-  }
-}
+// {
+//   "name": "library-spd4",
+//   "private": true,
+//   "scripts": {
+//     "build": "cd frontend && npm install && npm run build && cd ../backend && npm install",
+//     "start": "cd backend && node server.js"
+//   }
+// }
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -36,9 +36,10 @@ app.use('/api/certificates', certificateRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api/stats', require('./routes/stats'));
 app.use('/api/favorites', favoriteRoutes);
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Serve ឯកសារ static របស់ Vue
-app.use(express.static(distPath));
+// app.use(express.static(distPath));
 
 // SPA fallback: គ្រប់ route លើកលែង /api
 app.get(/^(?!\/api).*/, (req, res) => {

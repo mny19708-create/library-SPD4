@@ -80,3 +80,11 @@ CREATE TABLE favorites (
     -- ការពារមិនឱ្យ user Add សៀវភៅដដែលពីរដង
     CONSTRAINT unique_user_book UNIQUE (user_id, book_id)
 );
+CREATE TABLE IF NOT EXISTS certificate_settings (
+    id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+    organization_name TEXT NOT NULL DEFAULT 'EBOOK LEARNING PLATFORM',
+    logo_path TEXT,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+INSERT INTO certificate_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;

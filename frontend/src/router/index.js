@@ -16,6 +16,8 @@ import ManageEbooks from '../views/ManageEbooks.vue'
 import ManageCategories from '../views/ManageCategories.vue'
 import UserManagement from '../views/ManageUsers.vue'
 
+import ManageCertificates from '../views/ManageCertificates.vue'
+
 
 const routes = [
   // User Routes (គ្មានពាក្យ /user/ នាំមុខទេ គឺដូច URL របស់អ្នក)
@@ -42,6 +44,8 @@ const routes = [
   { path: '/manage-ebooks', name: 'ManageEbooks', component: ManageEbooks, meta: { requiresAdmin: true } },
   { path: '/manage-categories', name: 'ManageCategories', component: ManageCategories, meta: { requiresAdmin: true } },
   { path: '/users-progress', name: 'UserManagement', component: UserManagement, meta: { requiresAdmin: true } },
+  { path: '/admin/certificate', name: 'ManageCertificates', component: ManageCertificates, meta: { requiresAdmin: true } },
+  { path: '/admin/certificates', name: 'ManageCertificatesList', component: ManageCertificates, meta: { requiresAdmin: true } }
  
 ]
 

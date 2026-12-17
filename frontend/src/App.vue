@@ -49,6 +49,10 @@
         <router-link to="/users-progress" class="nav-item" active-class="is-active" title="Users &amp; Progress">
           <span class="ni-icon">👥</span><span class="ni-text">Users &amp; Progress</span>
         </router-link>
+        
+        <router-link to="/admin/certificates" class="nav-item" active-class="is-active" title="Manage Certificates">
+          <span class="ni-icon">📜</span><span class="ni-text">Manage Certificates</span>
+        </router-link>
       </nav>
 
       <!-- Bottom: admin card + logout -->
@@ -110,6 +114,7 @@ const showAdminSidebar = computed(() => {
     currentPath.startsWith('/ebook') ||
     currentPath === '/my-certificates'||
     currentPath === '/categories'||
+    currentPath === '/certificates'||
     currentPath ==='/user/favorites'||
     currentPath.startsWith('/user/category/')
 

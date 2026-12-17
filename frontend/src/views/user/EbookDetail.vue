@@ -130,8 +130,16 @@ const fetchEbookDetail = async () => {
   }
 }
 
+// const startReading = () => {
+//   router.push(`/reader/${ebook.value.id}`)
+// }
 const startReading = () => {
-  router.push(`/reader/${ebook.value.id}`)
+  const id = ebook.value?.id || route.params.id
+  if (!id) {
+    console.warn('No ebook id found for reader route')
+    return
+  }
+  router.push(`/read/${id}`)
 }
 
 const createdDate = computed(() => {
