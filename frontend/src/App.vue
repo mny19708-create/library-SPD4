@@ -34,7 +34,7 @@
       </div>
 
       <!-- Navigation -->
-      <nav class="nav-menu">
+      <!-- <nav class="nav-menu">
         <span class="nav-label">— Index —</span>
 
         <router-link to="/dashboard" class="nav-item" active-class="is-active" title="Dashboard">
@@ -53,7 +53,28 @@
         <router-link to="/admin/certificates" class="nav-item" active-class="is-active" title="Manage Certificates">
           <span class="ni-icon">📜</span><span class="ni-text">Manage Certificates</span>
         </router-link>
-      </nav>
+      </nav> -->
+      <!-- Navigation -->
+<nav class="nav-menu">
+  <span class="nav-label">— Index —</span>
+
+  <router-link to="/dashboard" class="nav-item" active-class="is-active" title="Dashboard">
+    <span class="ni-icon"><img :src="iconUrl('layout-dashboard')" alt="" width="20" height="20"></span><span class="ni-text">Dashboard</span>
+  </router-link>
+  <router-link to="/manage-ebooks" class="nav-item" active-class="is-active" title="Manage Ebooks">
+    <span class="ni-icon"><img :src="iconUrl('book-open')" alt="" width="20" height="20"></span><span class="ni-text">Manage Ebooks</span>
+  </router-link>
+  <router-link to="/manage-categories" class="nav-item" active-class="is-active" title="Manage Categories">
+    <span class="ni-icon"><img :src="iconUrl('tags')" alt="" width="20" height="20"></span><span class="ni-text">Manage Categories</span>
+  </router-link>
+  <router-link to="/users-progress" class="nav-item" active-class="is-active" title="Users &amp; Progress">
+    <span class="ni-icon"><img :src="iconUrl('users')" alt="" width="20" height="20"></span><span class="ni-text">Users &amp; Progress</span>
+  </router-link>
+
+  <router-link to="/admin/certificates" class="nav-item" active-class="is-active" title="Manage Certificates">
+    <span class="ni-icon"><img :src="iconUrl('award')" alt="" width="20" height="20"></span><span class="ni-text">Manage Certificates</span>
+  </router-link>
+</nav>
 
       <!-- Bottom: admin card + logout -->
       <div class="logout-section">
@@ -84,7 +105,8 @@ import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
 const router = useRouter()
-
+const iconUrl = (name) =>
+  `https://api.iconify.design/lucide/${name}.svg?color=%23ffb800`
 // Sidebar collapse state (remembered between visits)
 const readCollapsed = () => {
   try { return localStorage.getItem('sidebarCollapsed') === '1' } catch (e) { return false }

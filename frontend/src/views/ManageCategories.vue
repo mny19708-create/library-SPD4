@@ -1,7 +1,7 @@
 <template>
   <div class="page-container">
     <div class="header-section">
-      <div class="emblem">🏷️</div>
+      <div class="emblem"> <img :src="iconUrl('tags')" alt="" width="40" height="40"></div>
       <h2>Category Archive Management</h2>
       <p class="subtitle">— Establish and organize thy subjects and volumes —</p>
       <div class="ornament"><span></span><i>❦</i><span></span></div>
@@ -84,10 +84,10 @@ const saveCategory = async () => {
   try {
     if (isEditing.value) {
       await axios.put(`/api/categories/${editId.value}`, { name: categoryName.value })
-      alert('✨ Subject archive updated successfully!')
+      alert(' Subject archive updated successfully!')
     } else {
       await axios.post('/api/categories', { name: categoryName.value })
-      alert('✨ New subject registered into the archives!')
+      alert('New subject registered into the archives!')
     }
     fetchCategories()
     resetForm()

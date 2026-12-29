@@ -11,7 +11,7 @@
       </router-link>
 
       <!-- Navigation -->
-      <nav class="nav-links" :class="{ open }">
+      <!-- <nav class="nav-links" :class="{ open }">
         <span class="drawer-title">— Index —</span>
 
         <router-link to="/" class="nav-item" active-class="" exact-active-class="is-active" @click="open = false">
@@ -29,7 +29,31 @@
         <router-link to="/certificates" class="nav-item" active-class="is-active" @click="open = false">
           <span class="ni-icon">📜</span><span>Manage Certificates</span>
         </router-link>
-      </nav>
+      </nav> -->
+      <!-- Navigation -->
+<nav class="nav-links" :class="{ open }">
+  <span class="drawer-title">— Index —</span>
+
+  <router-link to="/" class="nav-item" active-class="" exact-active-class="is-active" @click="open = false">
+    <span class="ni-icon"><img :src="iconUrl('layout-dashboard')" alt="" width="22" height="22"></span><span>Dashboard</span>
+  </router-link>
+
+  <router-link to="/ebooks" class="nav-item" active-class="is-active" @click="open = false">
+    <span class="ni-icon"><img :src="iconUrl('book-open')" alt="" width="22" height="22"></span><span>គ្រប់គ្រង Ebooks</span>
+  </router-link>
+
+  <router-link to="/categories" class="nav-item" active-class="is-active" @click="open = false">
+    <span class="ni-icon"><img :src="iconUrl('tags')" alt="" width="22" height="22"></span><span>គ្រប់គ្រង Categories</span>
+  </router-link>
+
+  <router-link to="/users" class="nav-item" active-class="is-active" @click="open = false">
+    <span class="ni-icon"><img :src="iconUrl('users')" alt="" width="22" height="22"></span><span>គ្រប់គ្រង Users &amp; Progress</span>
+  </router-link>
+
+  <router-link to="/certificates" class="nav-item" active-class="is-active" @click="open = false">
+    <span class="ni-icon"><img :src="iconUrl('award')" alt="" width="22" height="22"></span><span>Manage Certificates</span>
+  </router-link>
+</nav>
 
       <!-- Right side -->
       <div class="right">
@@ -52,6 +76,8 @@
 <script setup>
 import { ref } from 'vue'
 const open = ref(false)
+const iconUrl = (name) =>
+  `https://api.iconify.design/lucide/${name}.svg?color=%23ffb800`
 </script>
 
 <style scoped>

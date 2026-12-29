@@ -2,7 +2,7 @@
   <div class="admin-login-container">
     <div class="login-card">
       <div class="login-header">
-        <div class="logo-icon">1🛡️</div>
+        <div class="logo-icon">  <img :src="iconUrl('shield-check')" alt="" width="40" height="40"></div>
         <h2>Admin Portal</h2>
         <p>Sign in to access Ebook Master Admin</p>
       </div>
@@ -37,7 +37,8 @@ import { useRouter } from 'vue-router'
 
 const router = useRouter()
 const isLoading = ref(false)
-
+const iconUrl = (name) =>
+  `https://api.iconify.design/lucide/${name}.svg?color=%23ffb800`
 const form = ref({
   email: '',
   password: ''

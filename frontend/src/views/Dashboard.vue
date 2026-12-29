@@ -19,7 +19,7 @@
       <!-- Section 1: Summary Statistics Cards -->
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-icon">📚</div>
+          <div class="stat-icon"> <img :src="iconUrl('library')" alt="" width="28" height="28"></div>
           <div class="stat-info">
             <h3>Total Volumes</h3>
             <p class="stat-number">{{ isLoading ? '—' : animEbooks.toLocaleString() }}</p>
@@ -27,7 +27,7 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon">🏷️</div>
+          <div class="stat-icon"> <img :src="iconUrl('tags')" alt="" width="28" height="28"></div>
           <div class="stat-info">
             <h3>Total Subjects</h3>
             <p class="stat-number">{{ isLoading ? '—' : animCategories.toLocaleString() }}</p>
@@ -35,7 +35,7 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon">⏱️</div>
+          <div class="stat-icon"> <img :src="iconUrl('clock')" alt="" width="28" height="28"></div>
           <div class="stat-info">
             <h3>Reading Span</h3>
             <p class="stat-number">
@@ -46,7 +46,7 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon">👥</div>
+          <div class="stat-icon"> <img :src="iconUrl('users')" alt="" width="28" height="28"></div>
           <div class="stat-info">
             <h3>Enrolled Scholars</h3>
             <p class="stat-number">{{ totalUsers === null ? '—' : animUsers.toLocaleString() }}</p>
@@ -54,7 +54,7 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon">🎓</div>
+          <div class="stat-icon"> <img :src="iconUrl('award')" alt="" width="28" height="28"></div>
           <div class="stat-info">
             <h3>Certificates Awarded</h3>
             <p class="stat-number">{{ totalCertificates === null ? '—' : animCerts.toLocaleString() }}</p>
@@ -66,7 +66,7 @@
         <!-- Section 2: Recent Ebooks Table -->
         <div class="panel recent-section">
           <div class="panel-head">
-            <h3>📖 Recently Inscribed Volumes</h3>
+            <h3>📖Recently Inscribed Volumes</h3>
             <span class="count-pill">Latest {{ recentEbooks.length }}</span>
           </div>
 
@@ -91,7 +91,7 @@
                   <tr v-for="ebook in recentEbooks" :key="ebook.id">
                     <td>
                       <div class="title-cell">
-                        <span class="mini-cover">📘</span>
+                        <span class="mini-cover"> <img :src="iconUrl('book')" alt="" width="24" height="24"></span>
                         <strong>{{ ebook.title }}</strong>
                       </div>
                     </td>
@@ -103,7 +103,7 @@
                   </tr>
                   <tr v-if="recentEbooks.length === 0">
                     <td colspan="4" class="no-data">
-                      <div class="no-icon">📜</div>
+                      <div class="no-icon"> <img :src="iconUrl('book-open')" alt="" width="24" height="24"></div>
                       Alas, no volume archives recorded yet
                     </td>
                   </tr>
@@ -152,7 +152,8 @@ const isLoading = ref(true)
 
 const totalUsers = ref(null)
 const totalCertificates = ref(null)
-
+const iconUrl = (name) =>
+  `https://api.iconify.design/lucide/${name}.svg?color=%23ffb800`
 const fetchData = async () => {
   try {
     const ebookRes = await axios.get(`${API}/ebooks`)
@@ -528,6 +529,10 @@ onMounted(fetchData)
   border-radius: 1px;
   animation: grow 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   transform-origin: left;
+}
+.mini-cover {
+  display: inline-grid;
+  place-items: center;
 }
 
 /* ----- skeleton ----- */

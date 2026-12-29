@@ -29,8 +29,8 @@
               <circle cx="11" cy="11" r="8" />
               <path d="M21 21l-4.3-4.3" />
             </svg>
-            <input type="text" v-model="searchQuery" placeholder="Consult the catalogue by title..."
-              @input="currentPage = 1" />
+            <input type="text" v-model="searchQuery" placeholder="/ Search all books..."
+              @input="selectedCategory = 'All'; currentPage = 1" />
             <button v-if="searchQuery" class="clear-btn" @click="searchQuery = ''; currentPage = 1"
               aria-label="Clear">✕</button>
           </div>
@@ -326,10 +326,27 @@ const categories = computed(() => {
   return ['All', ...new Set(cats)]
 })
 
+// Ignore letter case, spaces and invisible characters (common in Khmer text)
+const normalize = (text) =>
+  String(text || '')
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[\s\u200B-\u200D\uFEFF]+/g, '')
+
+// Fields that are not useful to search (ids, links, dates, times)
+const skipFields = /(^id$|_id$|url|path|file|image|_at$|time)/i
+
 const filteredEbooks = computed(() => {
+  const terms = searchQuery.value.split(/\s+/).map(normalize).filter(Boolean)
+
   return ebooks.value.filter(ebook => {
-    const matchesSearch = ebook.title.toLowerCase().includes(searchQuery.value.toLowerCase())
     const ebookCat = ebook.category_name || 'General'
+    // Search every text field (title, category, description, author, ...)
+    const text = Object.entries({ ...ebook, category_name: ebookCat })
+      .filter(([key, value]) => !skipFields.test(key) && ['string', 'number'].includes(typeof value))
+      .map(([, value]) => normalize(value))
+      .join(' ')
+    const matchesSearch = terms.every(term => text.includes(term))
     const matchesCategory = selectedCategory.value === 'All' || ebookCat === selectedCategory.value
     return matchesSearch && matchesCategory
   })
