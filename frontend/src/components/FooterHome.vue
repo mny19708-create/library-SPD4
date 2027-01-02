@@ -151,7 +151,7 @@ const getCount = async (path) => {
 const fetchStats = async () => {
   // 1) Preferred: one endpoint returning all totals
   try {
-    const res = await axios.get(`${API}/stats`)
+    const res = await axios.get(`${API}/api/stats`)
     if (res.data?.success) {
       const d = res.data.data || {}
       countUp('books', d.total_ebooks ?? d.total_books ?? 0)
