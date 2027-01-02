@@ -118,10 +118,27 @@ const isLoading = ref(true)
 
 const fetchEbookDetail = async () => {
   try {
-    const ebookId = route.params.id
-    const res = await axios.get(`/api/ebooks/${ebookId}`)
-    if (res.data.success) {
-      ebook.value = res.data.data
+    const ebookId = cleanStr(route.params.id)
+    if (!ebookId) {
+      ebook.value = null
+      return
+    }
+
+    const url = API
+      ? `${API}/api/ebooks/${encodeURIComponent(ebookId)}`
+      : `/api/ebooks/${encodeURIComponent(ebookId)}`
+
+    const res = await axios.get(url)
+    const payload = res.data
+
+    if (payload?.success && payload.data) {
+      ebook.value = payload.data
+    } else if (payload?.data && payload.data.id) {
+      ebook.value = payload.data
+    } else if (payload?.id) {
+      ebook.value = payload
+    } else {
+      ebook.value = null
     }
   } catch (err) {
     console.error('Error fetching ebook detail:', err)

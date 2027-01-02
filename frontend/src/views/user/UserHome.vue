@@ -212,7 +212,7 @@ const requiredMinutes = (ebook) => Number(ebook.estimated_reading_time) || 10
 
 const fetchEbooks = async () => {
   try {
-    const response = await axios.get('/api/ebooks')
+    const response = await axios.get(`${API}/api/ebooks`)
     if (response.data.success) {
       ebooks.value = response.data.data
     }
@@ -226,7 +226,7 @@ const fetchProgress = async () => {
   const userId = getUserId()
   if (!userId || userId === 'user') return
   try {
-    const progRes = await axios.get(`/api/progress/user/${userId}`)
+    const progRes = await axios.get(`${API}/api/progress/user/${userId}`)
     if (progRes.data.success) {
       const map = {}
       progRes.data.data.forEach(item => {
