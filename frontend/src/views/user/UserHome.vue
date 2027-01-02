@@ -212,7 +212,7 @@ const requiredMinutes = (ebook) => Number(ebook.estimated_reading_time) || 10
 
 const fetchEbooks = async () => {
   try {
-    const response = await axios.get('${API}/api/ebooks')
+    const response = await axios.get(`${API}/api/ebooks`)
     if (response.data.success) {
       ebooks.value = response.data.data
     }
