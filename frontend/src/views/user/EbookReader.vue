@@ -279,7 +279,7 @@ const loadProgress = async () => {
   const userId = getUserId()
   if (userId) {
     try {
-      const res = await axios.get(`${API}/progress/${userId}/${ebook.value.id}`)
+      const res = await axios.get(`${API}/api/progress/${userId}/${ebook.value.id}`)
       if (res.data?.success) {
         saved = Math.max(saved, Number(res.data.data?.reading_seconds) || 0)
       }
@@ -311,7 +311,7 @@ const saveProgress = () => {
 const fetchEbookDetail = async () => {
   try {
     const ebookId = route.params.id
-    const response = await axios.get(`${API}/ebooks`)
+    const response = await axios.get(`${API}/api/ebooks`)
     if (response.data.success) {
       const found = response.data.data.find(item => item.id == ebookId)
       if (found) {
@@ -398,7 +398,7 @@ const finishReading = async () => {
     const userId = storedUser ? storedUser.id : null
     const fallbackUsername = storedUser ? (storedUser.username || storedUser.name) : 'Scholar'
 
-    const claimRes = await axios.post('http://localhost:5000/api/certificates/claim', {
+    const claimRes = await axios.post('${API}/api/certificates/claim', {
       user_id: userId,
       ebook_id: ebook.value.id,
       reading_duration_minutes: actualMinutes
@@ -408,7 +408,7 @@ const finishReading = async () => {
       alert('🎉 ' + claimRes.data.message)
       const finalUsername = claimRes.data.certificate_data?.username || fallbackUsername
 
-      const pdfRes = await axios.post('http://localhost:5000/api/certificates/generate', {
+      const pdfRes = await axios.post('${API}/api/certificates/generate', {
         userName: finalUsername,
         ebookTitle: ebook.value.title,
         readingMinutes: actualMinutes,
