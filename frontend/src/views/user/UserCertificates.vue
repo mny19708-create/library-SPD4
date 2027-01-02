@@ -112,7 +112,7 @@ const isLoading = ref(true)
 const downloadingId = ref(null)
 const downloadingAll = ref(false)
 const allProgress = ref(0)
-
+const API = import.meta.env.VITE_API_URL || '';
 const totalMinutes = computed(() =>
   certificates.value.reduce((sum, c) => sum + certMinutes(c), 0)
 )
@@ -148,11 +148,7 @@ const saveOnePDF = async (cert) => {
   const storedUser = getStoredUser()
   const userName = storedUser ? (storedUser.username || storedUser.name) : 'Student'
 
-
-  const response = await axios.post(`${API}/api/certificates/generate`, {
-
- 
-
+  const response = await axios.post('http://localhost:5000/api/certificates/generat', {
     userName: userName,
     ebookTitle: cert.ebook_title,
     readingMinutes: certMinutes(cert),

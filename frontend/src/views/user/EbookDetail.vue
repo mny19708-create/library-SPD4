@@ -116,6 +116,12 @@ const router = useRouter()
 const ebook = ref(null)
 const isLoading = ref(true)
 
+const cleanStr = (val) =>
+  String(val || '').replace(/[\u200B-\u200D\uFEFF\s]/g, '')
+
+const rawApi = cleanStr(import.meta.env.VITE_API_URL || '')
+const API = rawApi.replace(/\/+$/, '').replace(/\/api$/, '')
+
 const fetchEbookDetail = async () => {
   try {
     const ebookId = cleanStr(route.params.id)
@@ -125,7 +131,7 @@ const fetchEbookDetail = async () => {
     }
 
     const url = API
-      ? `${API}/api/ebooks/${encodeURIComponent(ebookId)}`
+      ? `http://localhost:5000/api/ebooks/${encodeURIComponent(ebookId)}`
       : `/api/ebooks/${encodeURIComponent(ebookId)}`
 
     const res = await axios.get(url)
@@ -142,21 +148,19 @@ const fetchEbookDetail = async () => {
     }
   } catch (err) {
     console.error('Error fetching ebook detail:', err)
+    ebook.value = null
   } finally {
     isLoading.value = false
   }
 }
 
-// const startReading = () => {
-//   router.push(`/reader/${ebook.value.id}`)
-// }
 const startReading = () => {
-  const id = ebook.value?.id || route.params.id
+  const id = cleanStr(ebook.value?.id || route.params.id)
   if (!id) {
     console.warn('No ebook id found for reader route')
     return
   }
-  router.push(`/read/${id}`)
+  router.push(`/read/${encodeURIComponent(id)}`)
 }
 
 const createdDate = computed(() => {

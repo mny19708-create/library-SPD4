@@ -177,7 +177,7 @@ const searchQuery = ref('')
 const selectedCategory = ref('All')
 const currentPage = ref(1)
 const itemsPerPage = 6
-
+const API = import.meta.env.VITE_API_URL || '';
 const getUserId = () => {
   try {
     const rawValue = localStorage.getItem('user')
@@ -212,7 +212,7 @@ const requiredMinutes = (ebook) => Number(ebook.estimated_reading_time) || 10
 
 const fetchEbooks = async () => {
   try {
-    const response = await axios.get(`${API}/api/ebooks`)
+    const response = await axios.get('http://localhost:5000/api/ebooks')
     if (response.data.success) {
       ebooks.value = response.data.data
     }
@@ -226,7 +226,7 @@ const fetchProgress = async () => {
   const userId = getUserId()
   if (!userId || userId === 'user') return
   try {
-    const progRes = await axios.get(`${API}/api/progress/user/${userId}`)
+    const progRes = await axios.get(`http://localhost:5000/api/progress/user/${userId}`)
     if (progRes.data.success) {
       const map = {}
       progRes.data.data.forEach(item => {
@@ -247,7 +247,7 @@ const fetchFavorites = async () => {
   const userId = getUserId()
   if (!userId || userId === 'user') return
   try {
-    const res = await axios.get(`/api/favorites/user/${userId}`)
+    const res = await axios.get(`http://localhost:5000/api/favorites/user/${userId}`)
     if (res.data.success) {
       const favSet = new Set()
       res.data.data.forEach(fav => {
@@ -275,12 +275,12 @@ const toggleFavorite = async (bookId) => {
 
   try {
     if (isFav) {
-      await axios.delete('/api/favorites/remove', {
+      await axios.delete('http://localhost:5000//api/favorites/remove', {
         data: { user_id: userId, book_id: bookId }
       })
       favoriteBookIds.value.delete(strBookId)
     } else {
-      await axios.post('/api/favorites/add', {
+      await axios.post('http://localhost:5000/api/favorites/add', {
         user_id: userId,
         book_id: bookId
       })

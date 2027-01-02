@@ -8,7 +8,8 @@
 
       <div class="stats">
         <div class="stat-card">
-          <div class="stat-icon">📚</div>
+          <div class="stat-icon"> <img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f4da.svg"
+       alt="" width="24" height="24"></div>
           <div class="stat-info">
             <strong>{{ display.books }}</strong>
             <span>Total Books</span>
@@ -16,7 +17,8 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon">👥</div>
+          <div class="stat-icon"><img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f465.svg"
+       alt="" width="24" height="24"></div>
           <div class="stat-info">
             <strong>{{ display.users }}</strong>
             <span>Total Users</span>
@@ -24,7 +26,8 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon">🎓</div>
+          <div class="stat-icon"> <img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f393.svg"
+       alt="" width="24" height="24"></div>
           <div class="stat-info">
             <strong>{{ display.certificates }}</strong>
             <span>Total Certificates</span>
@@ -136,7 +139,7 @@ const countUp = (key, target) => {
   requestAnimationFrame(tick)
 }
 
-const API = 'http://localhost:5000/api'
+const API = import.meta.env.VITE_API_URL || '';
 
 // Count items from a list endpoint (supports [..], {data:[..]} or {count:n})
 const getCount = async (path) => {
@@ -151,7 +154,7 @@ const getCount = async (path) => {
 const fetchStats = async () => {
   // 1) Preferred: one endpoint returning all totals
   try {
-    const res = await axios.get(`${API}/stats`)
+    const res = await axios.get(`${API}/api/stats`)
     if (res.data?.success) {
       const d = res.data.data || {}
       countUp('books', d.total_ebooks ?? d.total_books ?? 0)
