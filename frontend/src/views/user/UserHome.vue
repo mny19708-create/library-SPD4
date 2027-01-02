@@ -275,12 +275,12 @@ const toggleFavorite = async (bookId) => {
 
   try {
     if (isFav) {
-      await axios.delete('${API}/api/favorites/remove', {
+      await axios.delete(`${API}/api/favorites/remove`, {
         data: { user_id: userId, book_id: bookId }
       })
       favoriteBookIds.value.delete(strBookId)
     } else {
-      await axios.post('${API}/api/favorites/add', {
+      await axios.post(`${API}/api/favorites/add`, {
         user_id: userId,
         book_id: bookId
       })
