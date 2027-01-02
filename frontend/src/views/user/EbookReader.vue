@@ -300,7 +300,7 @@ const saveProgress = () => {
   if (readingSeconds.value === lastSavedSeconds) return
   lastSavedSeconds = readingSeconds.value
 
-  fetch(`${API}/progress`, {
+  fetch(`${API}/api/progress`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ user_id: userId, ebook_id: ebook.value.id, reading_seconds: readingSeconds.value }),
@@ -398,7 +398,7 @@ const finishReading = async () => {
     const userId = storedUser ? storedUser.id : null
     const fallbackUsername = storedUser ? (storedUser.username || storedUser.name) : 'Scholar'
 
-    const claimRes = await axios.post('${API}/api/certificates/claim', {
+    const claimRes = await axios.post('${API}api/certificates/claim', {
       user_id: userId,
       ebook_id: ebook.value.id,
       reading_duration_minutes: actualMinutes
@@ -408,7 +408,7 @@ const finishReading = async () => {
       alert('🎉 ' + claimRes.data.message)
       const finalUsername = claimRes.data.certificate_data?.username || fallbackUsername
 
-      const pdfRes = await axios.post('${API}/api/certificates/generate', {
+      const pdfRes = await axios.post('${API}/certificates/generate', {
         userName: finalUsername,
         ebookTitle: ebook.value.title,
         readingMinutes: actualMinutes,
