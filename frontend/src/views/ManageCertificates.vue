@@ -146,7 +146,7 @@ async function removeLogo() {
       await load()
       return
     }
-    const r = await fetch('http://localhost:5000/logo', { method: 'DELETE', headers: authHeaders() })
+    const r = await fetch('/logo', { method: 'DELETE', headers: authHeaders() })
     const j = await r.json()
     if (!j.success) throw new Error(j.message)
     showToast('Logo removed')
