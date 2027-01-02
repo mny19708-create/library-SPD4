@@ -64,6 +64,10 @@
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
 
+// Build icon URL (gold color)
+const iconUrl = (name) =>
+  `https://api.iconify.design/lucide/${name}.svg?color=%23b08d3c`
+
 const categories = ref([])
 const categoryName = ref('')
 const isEditing = ref(false)
