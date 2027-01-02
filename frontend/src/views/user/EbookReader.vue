@@ -279,7 +279,7 @@ const loadProgress = async () => {
   const userId = getUserId()
   if (userId) {
     try {
-      const res = await axios.get(`http://localhost:5000/api/progress/${userId}/${ebook.value.id}`)
+      const res = await axios.get(`${API}/api/progress/${userId}/${ebook.value.id}`)
       if (res.data?.success) {
         saved = Math.max(saved, Number(res.data.data?.reading_seconds) || 0)
       }
@@ -300,7 +300,7 @@ const saveProgress = () => {
   if (readingSeconds.value === lastSavedSeconds) return
   lastSavedSeconds = readingSeconds.value
 
-  fetch('http://localhost:5000/api/progress', {
+  fetch(`${API}/api/progress`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ user_id: userId, ebook_id: ebook.value.id, reading_seconds: readingSeconds.value }),
