@@ -249,7 +249,7 @@ const statusClass = computed(() => {
   return 'active'
 })
 
-const API = 'http://localhost:5000/api'
+const API = import.meta.env.VITE_API_URL || '';
 let lastSavedSeconds = -1
 const progressReady = ref(false)
 const windowFocused = ref(true)
