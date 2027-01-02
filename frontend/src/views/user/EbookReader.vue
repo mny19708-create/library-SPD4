@@ -408,7 +408,7 @@ const finishReading = async () => {
       alert('🎉 ' + claimRes.data.message)
       const finalUsername = claimRes.data.certificate_data?.username || fallbackUsername
 
-      const pdfRes = await axios.post('http://localhost:5000/certificates/generate', {
+      const pdfRes = await axios.post('http://localhost:5000/api/certificates/generate', {
         userName: finalUsername,
         ebookTitle: ebook.value.title,
         readingMinutes: actualMinutes,

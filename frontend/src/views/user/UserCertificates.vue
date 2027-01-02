@@ -148,7 +148,7 @@ const saveOnePDF = async (cert) => {
   const storedUser = getStoredUser()
   const userName = storedUser ? (storedUser.username || storedUser.name) : 'Student'
 
-  const response = await axios.post('http://localhost:5000/api/certificates/generat', {
+  const response = await axios.post(`${API}/api/certificates/generate`, {
     userName: userName,
     ebookTitle: cert.ebook_title,
     readingMinutes: certMinutes(cert),
