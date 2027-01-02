@@ -8,7 +8,8 @@
 
       <div class="stats">
         <div class="stat-card">
-          <div class="stat-icon">📚</div>
+          <div class="stat-icon"> <img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f4da.svg"
+       alt="" width="24" height="24"></div>
           <div class="stat-info">
             <strong>{{ display.books }}</strong>
             <span>Total Books</span>
@@ -16,7 +17,8 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon">👥</div>
+          <div class="stat-icon"><img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f465.svg"
+       alt="" width="24" height="24"></div>
           <div class="stat-info">
             <strong>{{ display.users }}</strong>
             <span>Total Users</span>
@@ -24,7 +26,8 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon">🎓</div>
+          <div class="stat-icon"> <img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f393.svg"
+       alt="" width="24" height="24"></div>
           <div class="stat-info">
             <strong>{{ display.certificates }}</strong>
             <span>Total Certificates</span>
