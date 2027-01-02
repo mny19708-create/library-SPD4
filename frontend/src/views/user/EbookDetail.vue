@@ -115,11 +115,11 @@ const router = useRouter()
 
 const ebook = ref(null)
 const isLoading = ref(true)
-
+const API = import.meta.env.VITE_API_URL || '';
 const fetchEbookDetail = async () => {
   try {
     const ebookId = route.params.id
-    const res = await axios.get(`/api/ebooks/${ebookId}`)
+    const res = await axios.get(`​​​​​​​​${API}/ebooks/${ebookId}`)
     if (res.data.success) {
       ebook.value = res.data.data
     }
