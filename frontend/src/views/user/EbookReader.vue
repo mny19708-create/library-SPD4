@@ -398,7 +398,7 @@ const finishReading = async () => {
     const userId = storedUser ? storedUser.id : null
     const fallbackUsername = storedUser ? (storedUser.username || storedUser.name) : 'Scholar'
 
-    const claimRes = await axios.post('http://localhost:5000api/certificates/claim', {
+    const claimRes = await axios.post('http://localhost:5000/api/certificates/claim', {
       user_id: userId,
       ebook_id: ebook.value.id,
       reading_duration_minutes: actualMinutes
