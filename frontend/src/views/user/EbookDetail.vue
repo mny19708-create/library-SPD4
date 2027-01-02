@@ -119,7 +119,7 @@ const API = import.meta.env.VITE_API_URL || '';
 const fetchEbookDetail = async () => {
   try {
     const ebookId = route.params.id
-    const res = await axios.get(`​​​​​​​​${API}/ebooks/${ebookId}`)
+    const res = await axios.get(`​​​​​​​​${API}/api/ebooks/${ebookId}`)
     if (res.data.success) {
       ebook.value = res.data.data
     }
