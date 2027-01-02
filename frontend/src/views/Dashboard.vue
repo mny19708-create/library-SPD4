@@ -156,12 +156,12 @@ const iconUrl = (name) =>
   `https://api.iconify.design/lucide/${name}.svg?color=%23ffb800`
 const fetchData = async () => {
   try {
-    const ebookRes = await axios.get(`${API}/api/ebooks`)
+    const ebookRes = await axios.get('http://localhost:5000/api/ebooks')
     if (ebookRes.data.success) {
       ebooks.value = ebookRes.data.data
     }
 
-    const catRes = await axios.get(`${API}/api/categories`)
+    const catRes = await axios.get('http://localhost:5000/api/categories')
     if (catRes.data.success) {
       categories.value = catRes.data.data
     }
@@ -172,7 +172,7 @@ const fetchData = async () => {
   }
 
   try {
-    const statsRes = await axios.get(`${API}/api/stats`)
+    const statsRes = await axios.get('http://localhost:5000/api/stats')
     if (statsRes.data?.success) {
       totalUsers.value = Number(statsRes.data.data?.total_users ?? 0)
       totalCertificates.value = Number(statsRes.data.data?.total_certificates ?? 0)

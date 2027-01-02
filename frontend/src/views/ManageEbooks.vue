@@ -215,7 +215,7 @@ const showToast = (message, type = 'success') => {
 // Fetch Ebooks
 const fetchEbooks = async () => {
   try {
-    const res = await axios.get(`${API}/api/ebooks`)
+    const res = await axios.get('http://localhost:5000//api/ebooks')
     if (res.data.success) {
       ebooks.value = res.data.data
     }
@@ -229,7 +229,7 @@ const fetchEbooks = async () => {
 // Fetch Categories
 const fetchCategories = async () => {
   try {
-    const res = await axios.get(`${API}/api/categories`)
+    const res = await axios.get('http://localhost:5000/api/categories')
     if (res.data.success) {
       categories.value = res.data.data
     }

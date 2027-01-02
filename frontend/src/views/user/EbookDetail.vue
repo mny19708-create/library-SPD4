@@ -131,7 +131,7 @@ const fetchEbookDetail = async () => {
     }
 
     const url = API
-      ? `${API}/api/ebooks/${encodeURIComponent(ebookId)}`
+      ? `http://localhost:5000/api/ebooks/${encodeURIComponent(ebookId)}`
       : `/api/ebooks/${encodeURIComponent(ebookId)}`
 
     const res = await axios.get(url)
