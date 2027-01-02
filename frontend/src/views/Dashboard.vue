@@ -144,7 +144,7 @@
 import { ref, onMounted, computed, watch } from 'vue'
 import axios from 'axios'
 
-const API = 'http://localhost:5000/api'
+const API = import.meta.env.VITE_API_URL || '';
 
 const ebooks = ref([])
 const categories = ref([])
@@ -156,12 +156,12 @@ const iconUrl = (name) =>
   `https://api.iconify.design/lucide/${name}.svg?color=%23ffb800`
 const fetchData = async () => {
   try {
-    const ebookRes = await axios.get(`${API}/ebooks`)
+    const ebookRes = await axios.get(`${API}/api/ebooks`)
     if (ebookRes.data.success) {
       ebooks.value = ebookRes.data.data
     }
 
-    const catRes = await axios.get(`${API}/categories`)
+    const catRes = await axios.get(`${API}/api/categories`)
     if (catRes.data.success) {
       categories.value = catRes.data.data
     }
@@ -172,7 +172,7 @@ const fetchData = async () => {
   }
 
   try {
-    const statsRes = await axios.get(`${API}/stats`)
+    const statsRes = await axios.get(`${API}/api/stats`)
     if (statsRes.data?.success) {
       totalUsers.value = Number(statsRes.data.data?.total_users ?? 0)
       totalCertificates.value = Number(statsRes.data.data?.total_certificates ?? 0)
